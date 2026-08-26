@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: securefleet-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: securefleet
+      POSTGRES_USER: securefleet
+      POSTGRES_PASSWORD: securefleet_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U securefleet -d securefleet"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:
